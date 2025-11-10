@@ -1,0 +1,140 @@
+/* ===== Estilos generales ===== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #f5f5f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== Contenedor principal ===== */
+.container {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 60px 80px; /* Más espacio interno */
+  max-width: 800px;   /* ✅ Cuadro más ancho */
+  width: 90%;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  animation: fadeIn 1.2s ease forwards;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Título ===== */
+h1 {
+  text-align: center;
+  color: #ffd700;
+  margin-bottom: 40px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* ===== Formularios ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Etiquetas */
+label {
+  color: #eee;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+/* Campos */
+input, select, textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #161212;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #ffd700;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+  outline: none;
+}
+
+/* Botón */
+button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(90deg, #c9a227, #e0c45c);
+  color: #1c1c1c;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+}
+
+/* Texto inferior */
+p {
+  text-align: center;
+  color: #ccc;
+  font-size: 0.9rem;
+  margin-top: 25px;
+}
+
+/* Decoración dorada sutil */
+.container::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 215, 0, 0.05), transparent 70%);
+  z-index: -1;
+  animation: shine 10s linear infinite;
+}
+
+@keyframes shine {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== Responsividad ===== */
+@media (max-width: 800px) {
+  .container {
+    padding: 40px 25px;
+    max-width: 95%;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  input, select, textarea, button {
+    font-size: 14px;
+  }
+}
+

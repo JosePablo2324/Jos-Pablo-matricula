@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inicio de Sesión</title>
+<link rel="stylesheet" href="sesion.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Acceso de Usuario</h2>
+        <form id="loginForm">
+            <label>Usuario</label>
+            <input type="text" id="usuario" required>
+
+            <label>Contraseña</label>
+            <input type="password" id="contrasena" required>
+
+            <p id="loginError" class="error"></p>
+
+            <button type="submit">Ingresar</button>
+        </form>
+    </div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const usuario = document.getElementById("usuario").value.trim();
+        const contrasena = document.getElementById("contrasena").value.trim();
+        const error = document.getElementById("loginError");
+
+        if (usuario === "admin" && contrasena === "1234") {
+            window.location.href = "matricula.html";
+        } else {
+            error.textContent = "Usuario o contraseña incorrectos.";
+        }
+    });
+</script>
+</body>
+</html>
+
+
+

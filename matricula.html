@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matrícula Escolar</title>
+    <link rel="stylesheet" href="matricula.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Formulario de Matrícula</h1>
+
+        <form id="matriculaForm">
+            <div class="card">
+                <label>Nombre completo</label>
+                <input type="text" id="nombre" />
+
+                <label>Cédula / ID</label>
+                <input type="text" id="cedula" />
+
+                <label>Fecha de nacimiento</label>
+                <input type="date" id="nacimiento" />
+
+                <label>Grado a matricular</label>
+                <select id="grado">
+                    <option value="1°">1°</option>
+                    <option value="2°">2°</option>
+                    <option value="3°">3°</option>
+                    <option value="4°">4°</option>
+                    <option value="5°">5°</option>
+                    <option value="6°">6°</option>
+                </select>
+
+                <label>Encargado/a</label>
+                <input type="text" id="encargado" />
+
+                <label>Teléfono</label>
+                <input type="text" id="telefono" />
+
+                <label>Correo</label>
+                <input type="email" id="correo" />
+
+                <p>Sección:</p>
+                <label><input type="radio" name="seccion" value="A" checked /> A</label>
+                <label><input type="radio" name="seccion" value="B" /> B</label>
+                <label><input type="radio" name="seccion" value="C" /> C</label>
+
+                <p id="errorMsg" class="error"></p>
+
+                <button type="submit">Matricular</button>
+                <button type="button" id="limpiarBtn">Limpiar</button>
+            </div>
+        </form>
+
+        <h2>Estudiantes Matriculados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th># Matrícula</th>
+                    <th>Nombre</th>
+                    <th>Cédula</th>
+                    <th>Nacimiento</th>
+                    <th>Grado</th>
+                    <th>Encargado</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Sección</th>
+                </tr>
+            </thead>
+            <tbody id="tablaBody"></tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
